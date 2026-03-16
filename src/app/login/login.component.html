@@ -1,0 +1,64 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Login to your account</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <input type="email" placeholder="Email"
+        formControlName="email">
+      </div>
+
+      <small *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+        Please enter valid email
+      </small>
+
+      <!-- <div class="form-group">
+        <input type="password" placeholder="Password"
+        formControlName="password">
+      </div> -->
+      <!-- <div class="form-group">
+
+  <input
+    [type]="showPassword ? 'text' : 'password'"
+    placeholder="Password"
+    formControlName="password"
+  >
+
+  <button type="button" (click)="togglePassword()">
+    {{ showPassword ? 'Hide' : 'Show' }}
+  </button>
+
+    </div> -->
+    <div class="form-group password-field">
+
+  <input
+  [type]="showPassword ? 'text' : 'password'"
+  placeholder="Password"
+  formControlName="password">
+
+  <i
+  class="fa"
+  [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+  (click)="togglePassword()">
+  </i>
+
+</div>
+
+      <small *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+        Password must be at least 6 characters
+      </small>
+
+      <button type="submit" [disabled]="loginForm.invalid">
+        Login
+      </button>
+      
+
+    </form>
+
+  </div>
+
+</div>
